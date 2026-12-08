@@ -8,8 +8,8 @@ const notoSansThai = Noto_Sans_Thai({
 });
 
 export const metadata: Metadata = {
-  title: "ระบบ PTW | ใบอนุญาตทำงาน",
-  description: "ระบบจัดการใบอนุญาตทำงาน (Permit to Work)",
+  title: "Client",
+  description: "Client app",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
