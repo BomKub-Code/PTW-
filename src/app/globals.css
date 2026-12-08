@@ -1,26 +1,66 @@
 @import "tailwindcss";
 
+/* Class-based dark mode: toggled by adding/removing `.dark` on <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light: pale mask-green base, deep green primary, copper accent */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #eef6f1;
+  --surface: #ffffff;
+  --foreground: #0e2e20;
+  --muted: #4b6b5b;
+  --border: #c9ded2;
+  --primary: #1d6b43;
+  --primary-foreground: #ffffff;
+  --button-foreground: #000000;
+  --accent: #b8781f;
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Dark: green solder mask, silkscreen-white text, ENIG gold primary, copper accent */
+.dark {
+  --background: #0b3320;
+  --surface: #0f4029;
+  --foreground: #f1f7f3;
+  --muted: #9fc3ae;
+  --border: #1f5a3e;
+  --primary: #d4a72c;
+  --primary-foreground: #0b3320;
+  --button-foreground: #0b3320;
+  --accent: #d0834a;
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-noto-sans-thai);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-button-foreground: var(--button-foreground);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-kanit);
 }
 
 html {
   height: 100%;
-  color-scheme: light dark;
+}
+
+/* Pointer cursor on every clickable control; not-allowed when disabled */
+button,
+[role="button"],
+a[href],
+summary,
+select,
+label[for] {
+  cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
 }
 
 body {
@@ -34,7 +74,3 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}

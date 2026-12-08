@@ -1,0 +1,32 @@
+import { features } from "./content";
+
+export function FeaturesSection() {
+  return (
+    <section id="features" className="scroll-mt-20 border-t border-border/70">
+      <div className="mx-auto max-w-6xl px-6 py-24">
+        <div className="max-w-2xl">
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+            ทุกอย่างที่ทีมต้องใช้ ในระบบเดียว
+          </h2>
+          <p className="mt-4 text-muted">
+            ออกแบบมาเพื่อให้การขอและอนุมัติใบอนุญาตเป็นไปตามมาตรฐานความปลอดภัย
+            โดยไม่ทำให้งานช้าลง
+          </p>
+        </div>
+        <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+          {features.map((feature) => (
+            <div
+              key={feature.title}
+              className="bg-background p-8 transition-colors duration-200 hover:bg-surface"
+            >
+              <h3 className="text-base font-semibold">{feature.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                {feature.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
