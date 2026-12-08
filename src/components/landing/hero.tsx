@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { LoginTrigger } from "@/components/login/login-trigger";
 import { btnPrimary, btnSecondary } from "./styles";
 
 export function Hero() {
@@ -17,9 +17,9 @@ export function Hero() {
         ลดความผิดพลาดจากเอกสาร และตรวจสอบย้อนหลังได้ทุกขั้นตอน
       </p>
       <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-        <Link href="/login" className={btnPrimary + " w-full sm:w-auto"}>
+        <LoginTrigger className={btnPrimary + " w-full sm:w-auto"}>
           เข้าสู่ระบบ
-        </Link>
+        </LoginTrigger>
         <a href="#workflow" className={btnSecondary + " w-full sm:w-auto"}>
           ดูขั้นตอนการทำงาน
         </a>
