@@ -30,7 +30,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <LoginTrigger className={btnNav}>Login</LoginTrigger>
+          <LoginTrigger className={btnNav}>เข้าสู่ระบบ</LoginTrigger>
         </div>
       </nav>
     </header>
