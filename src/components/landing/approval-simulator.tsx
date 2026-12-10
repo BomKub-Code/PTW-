@@ -1,6 +1,6 @@
 "use client";
 
-import { useReducer } from "react";
+import { useReducer, type ReactNode } from "react";
 import { stages, workTypes, type WorkTypeId } from "./simulator-data";
 import { StepMarker, type StepStatus } from "./step-marker";
 import { btnPrimary, btnSecondary } from "./styles";
@@ -164,37 +164,61 @@ export function ApprovalSimulator() {
   const isDone = state.stage === DONE;
   const status = state.returned && state.stage === 1 ? "ส่งกลับแก้ไข" : current.status;
 
+  // Every stage panel is rendered into the same grid cell and only the active
+  // one is shown, so the card always keeps the height of its tallest stage.
+  const panel = (stage: number, children: ReactNode) => {
+    const active = state.stage === stage;
+    const info = stages[stage];
+    return (
+      <div
+        key={stage}
+        inert={!active}
+        aria-hidden={!active}
+        className={
+          "flex flex-col [grid-area:1/1] " +
+          (active ? "animate-fade-up" : "invisible")
+        }
+      >
+        <h3 className="text-2xl font-semibold tracking-tight">
+          {stage === DONE ? "ปิดใบอนุญาตเรียบร้อย" : info.step}
+        </h3>
+        <p className="mt-2 text-muted">
+          {stage === DONE
+            ? `ใช้เวลาจำลองทั้งหมด ${Math.floor(state.minutes / 60)} ชั่วโมง ${state.minutes % 60} นาที ทุกขั้นตอนถูกบันทึกไว้ในประวัติด้านขวา`
+            : info.instruction}
+        </p>
+        <div className="mt-6 flex flex-1 flex-col">{children}</div>
+      </div>
+    );
+  };
+
+  // Primary action pinned to the bottom of each panel.
+  const footer = "mt-auto flex flex-col gap-3 pt-6 sm:flex-row";
+
   return (
     <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr]">
       {/* Action panel: what the current role can do */}
-      <div className="rounded-3xl border border-border bg-surface p-7 sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-col rounded-3xl border border-border bg-surface p-7 sm:p-8">
+        <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
           <p className="text-sm text-muted">
-            {isDone
-              ? "จำลองครบทุกขั้นตอนแล้ว"
-              : `ขั้นที่ ${state.stage + 1} จาก ${DONE}`}
+            {isDone ? "จำลองครบทุกขั้นตอนแล้ว" : `ขั้นที่ ${state.stage + 1} จาก ${DONE}`}
           </p>
-          {!isDone && (
-            <span className="rounded-full border border-border px-3 py-1 text-sm">
-              คุณกำลังเล่นเป็น{" "}
-              <span className="font-medium text-primary">{current.role}</span>
-            </span>
-          )}
+          <span className="rounded-full border border-border px-3 py-1 text-sm">
+            {isDone ? (
+              "ครบทุกบทบาท"
+            ) : (
+              <>
+                คุณกำลังเล่นเป็น{" "}
+                <span className="font-medium text-primary">{current.role}</span>
+              </>
+            )}
+          </span>
         </div>
 
-        {/* key restarts the entrance animation on every stage change */}
-        <div key={state.stage} className="animate-fade-up mt-5">
-          <h3 className="text-2xl font-semibold tracking-tight">
-            {isDone ? "ปิดใบอนุญาตเรียบร้อย" : current.step}
-          </h3>
-          <p className="mt-2 text-muted">
-            {isDone
-              ? `ใช้เวลาจำลองทั้งหมด ${Math.floor(state.minutes / 60)} ชั่วโมง ${state.minutes % 60} นาที ทุกขั้นตอนถูกบันทึกไว้ในประวัติด้านขวา`
-              : current.instruction}
-          </p>
-
-          {state.stage === 0 && (
-            <fieldset className="mt-6">
+        <div className="mt-5 grid flex-1">
+          {panel(
+            0,
+            <fieldset className="flex flex-1 flex-col">
               <legend className="text-sm font-medium">ประเภทงาน</legend>
               <div className="mt-3 grid gap-2 sm:grid-cols-2">
                 {workTypes.map((w) => {
@@ -217,31 +241,30 @@ export function ApprovalSimulator() {
                   );
                 })}
               </div>
-              <button
-                type="button"
-                disabled={!state.workType}
-                onClick={() => dispatch({ type: "submit" })}
-                className={btnPrimary + " mt-6 w-full sm:w-auto " + disabledFx}
-              >
-                ยื่นคำขอ
-              </button>
-            </fieldset>
+              <div className={footer}>
+                <button
+                  type="button"
+                  disabled={!state.workType}
+                  onClick={() => dispatch({ type: "submit" })}
+                  className={btnPrimary + " " + disabledFx}
+                >
+                  ยื่นคำขอ
+                </button>
+              </div>
+            </fieldset>,
           )}
 
-          {state.stage === 1 && (
-            <fieldset className="mt-6">
+          {panel(
+            1,
+            <fieldset className="flex flex-1 flex-col">
               <legend className="text-sm font-medium">
-                มาตรการควบคุม: {workTypeLabel}
+                มาตรการควบคุม: {workTypeLabel ?? "-"}
               </legend>
-              {state.returned && (
-                <p className="mt-2 rounded-xl bg-accent/15 px-4 py-2.5 text-sm text-accent">
-                  ผู้อนุมัติส่งกลับมาให้ประเมินใหม่ ตรวจสอบมาตรการอีกครั้ง
-                </p>
-              )}
               <div className="mt-3 flex flex-col gap-2">
-                {controls.map((control) => (
+                {/* Placeholder rows keep the height before a work type is chosen */}
+                {(controls.length ? controls : ["", "", ""]).map((control, i) => (
                   <label
-                    key={control}
+                    key={control || i}
                     className="flex min-h-11 items-center gap-3 rounded-xl border border-border px-4 py-2.5 text-sm transition-colors duration-200 has-[:checked]:border-primary has-[:checked]:bg-primary/5"
                   >
                     <input
@@ -254,30 +277,42 @@ export function ApprovalSimulator() {
                   </label>
                 ))}
               </div>
-              <button
-                type="button"
-                disabled={state.checked.length < controls.length}
-                onClick={() => dispatch({ type: "confirmAssessment" })}
-                className={btnPrimary + " mt-6 w-full sm:w-auto " + disabledFx}
+              {/* Space is always reserved so the notice never shifts the layout */}
+              <p
+                className={
+                  "mt-3 rounded-xl bg-accent/15 px-4 py-2.5 text-sm text-accent " +
+                  (state.returned ? "" : "invisible")
+                }
               >
-                ยืนยันการประเมิน ({state.checked.length}/{controls.length})
-              </button>
-            </fieldset>
+                ผู้อนุมัติส่งกลับมาให้ประเมินใหม่ ตรวจสอบมาตรการอีกครั้ง
+              </p>
+              <div className={footer}>
+                <button
+                  type="button"
+                  disabled={state.checked.length < controls.length}
+                  onClick={() => dispatch({ type: "confirmAssessment" })}
+                  className={btnPrimary + " " + disabledFx}
+                >
+                  ยืนยันการประเมิน ({state.checked.length}/{controls.length})
+                </button>
+              </div>
+            </fieldset>,
           )}
 
-          {state.stage === 2 && (
-            <div className="mt-6">
+          {panel(
+            2,
+            <>
               <dl className="grid grid-cols-2 gap-3 text-sm">
                 <div className="rounded-xl bg-background px-4 py-3">
                   <dt className="text-muted">ประเภทงาน</dt>
-                  <dd className="mt-1 font-medium">{workTypeLabel}</dd>
+                  <dd className="mt-1 font-medium">{workTypeLabel ?? "-"}</dd>
                 </div>
                 <div className="rounded-xl bg-background px-4 py-3">
                   <dt className="text-muted">มาตรการควบคุม</dt>
                   <dd className="mt-1 font-medium">ครบ {controls.length} ข้อ</dd>
                 </div>
               </dl>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <div className={footer}>
                 <button
                   type="button"
                   onClick={() => dispatch({ type: "approve" })}
@@ -293,34 +328,46 @@ export function ApprovalSimulator() {
                   ส่งกลับแก้ไข
                 </button>
               </div>
-            </div>
+            </>,
           )}
 
-          {state.stage === LAST_STEP && (
-            <button
-              type="button"
-              onClick={() => dispatch({ type: "close" })}
-              className={btnPrimary + " mt-6 w-full sm:w-auto"}
-            >
-              งานเสร็จแล้ว ขอปิดใบอนุญาต
-            </button>
+          {panel(
+            LAST_STEP,
+            <>
+              <div className="rounded-xl bg-background px-4 py-3 text-sm">
+                <p className="text-muted">กำลังดำเนินงาน</p>
+                <p className="mt-1 font-medium">{workTypeLabel ?? "-"}</p>
+              </div>
+              <div className={footer}>
+                <button
+                  type="button"
+                  onClick={() => dispatch({ type: "close" })}
+                  className={btnPrimary}
+                >
+                  งานเสร็จแล้ว ขอปิดใบอนุญาต
+                </button>
+              </div>
+            </>,
           )}
 
-          {isDone && (
-            <button
-              type="button"
-              onClick={() => dispatch({ type: "reset" })}
-              className={btnPrimary + " mt-6 w-full sm:w-auto"}
-            >
-              เริ่มจำลองใหม่
-            </button>
+          {panel(
+            DONE,
+            <div className={footer}>
+              <button
+                type="button"
+                onClick={() => dispatch({ type: "reset" })}
+                className={btnPrimary}
+              >
+                เริ่มจำลองใหม่
+              </button>
+            </div>,
           )}
         </div>
       </div>
 
       {/* Live permit: status, steps and audit trail */}
-      <div className="rounded-3xl border border-border bg-surface p-7 sm:p-8">
-        <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-col rounded-3xl border border-border bg-surface p-7 sm:p-8">
+        <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-sm text-muted">ใบอนุญาตทำงาน</p>
             <p className="mt-0.5 text-xl font-semibold">{PERMIT_NUMBER}</p>
@@ -328,7 +375,7 @@ export function ApprovalSimulator() {
           <span
             role="status"
             className={
-              "rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-300 " +
+              "shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-300 " +
               (isDone || state.stage === LAST_STEP
                 ? "bg-primary/15 text-primary"
                 : state.stage === 0
@@ -350,41 +397,43 @@ export function ApprovalSimulator() {
           ))}
         </ol>
 
-        <div className="mt-6 border-t border-border pt-5">
+        <div className="mt-6 flex flex-1 flex-col border-t border-border pt-5">
           <div className="flex items-center justify-between gap-3">
             <p className="text-sm font-medium">ประวัติการดำเนินการ</p>
-            {state.log.length > 0 && !isDone && (
-              <button
-                type="button"
-                onClick={() => dispatch({ type: "reset" })}
-                className="text-sm text-muted underline-offset-4 hover:text-foreground hover:underline"
-              >
-                เริ่มใหม่
-              </button>
+            <button
+              type="button"
+              onClick={() => dispatch({ type: "reset" })}
+              className={
+                "text-sm text-muted underline-offset-4 hover:text-foreground hover:underline " +
+                (state.log.length > 0 && !isDone ? "" : "invisible")
+              }
+            >
+              เริ่มใหม่
+            </button>
+          </div>
+          {/* Fixed-height list: new entries scroll instead of growing the card */}
+          <div className="mt-3 h-48 overflow-y-auto pr-1 lg:h-auto lg:min-h-48 lg:flex-1 lg:basis-0">
+            {state.log.length === 0 ? (
+              <p className="text-sm text-muted">ยังไม่มีรายการ เริ่มจากยื่นคำขอทางซ้าย</p>
+            ) : (
+              <ul className="flex flex-col gap-3">
+                {state.log.map((entry) => (
+                  <li key={entry.id} className="animate-fade-up flex gap-3 text-sm">
+                    <span
+                      aria-hidden="true"
+                      className={"mt-1.5 size-2 shrink-0 rounded-full " + toneDot[entry.tone]}
+                    />
+                    <div className="min-w-0">
+                      <p>{entry.text}</p>
+                      <p className="text-xs text-muted">
+                        {entry.time} · {entry.actor}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
             )}
           </div>
-          {state.log.length === 0 ? (
-            <p className="mt-3 text-sm text-muted">
-              ยังไม่มีรายการ เริ่มจากยื่นคำขอทางซ้าย
-            </p>
-          ) : (
-            <ul className="mt-3 flex max-h-56 flex-col gap-3 overflow-y-auto pr-1">
-              {state.log.map((entry) => (
-                <li key={entry.id} className="animate-fade-up flex gap-3 text-sm">
-                  <span
-                    aria-hidden="true"
-                    className={"mt-1.5 size-2 shrink-0 rounded-full " + toneDot[entry.tone]}
-                  />
-                  <div className="min-w-0">
-                    <p>{entry.text}</p>
-                    <p className="text-xs text-muted">
-                      {entry.time} · {entry.actor}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
         </div>
       </div>
     </div>
