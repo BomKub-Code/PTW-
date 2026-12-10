@@ -15,9 +15,9 @@ export default function Home() {
         <Navbar />
         <main className="flex-1">
           <Hero />
+          <SimulatorSection />
           <FeaturesSection />
           <WorkflowSection />
-          <SimulatorSection />
           <RolesSection />
           <CtaSection />
         </main>

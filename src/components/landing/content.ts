@@ -1,7 +1,7 @@
 export const navLinks = [
+  { href: "#simulator", label: "ทดลองใช้" },
   { href: "#features", label: "ฟีเจอร์" },
   { href: "#workflow", label: "ขั้นตอน" },
-  { href: "#simulator", label: "ทดลองใช้" },
   { href: "#roles", label: "บทบาท" },
   { href: "#contact", label: "ติดต่อ" },
 ];
