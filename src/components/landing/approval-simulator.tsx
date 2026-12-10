@@ -109,6 +109,7 @@ export function ApprovalSimulator() {
   const panel = (stage: number, children: ReactNode) => {
     const active = state.stage === stage;
     const info = stages[stage];
+    const sentBack = stage === 1 && state.returned;
     return (
       <div
         key={stage}
@@ -122,23 +123,39 @@ export function ApprovalSimulator() {
         <h3 className="text-2xl font-semibold tracking-tight">
           {stage === DONE ? "ปิดใบอนุญาตเรียบร้อย" : info.step}
         </h3>
-        <p className="mt-2 text-muted">
+        <p className={"mt-2 " + (sentBack ? "text-accent" : "text-muted")}>
           {stage === DONE
-            ? `ใช้เวลาจำลองทั้งหมด ${Math.floor(state.minutes / 60)} ชั่วโมง ${state.minutes % 60} นาที`
-            : info.instruction}
+            ? "ทุกบทบาททำงานครบ ใบอนุญาตถูกปิดเรียบร้อย"
+            : sentBack
+              ? "ถูกส่งกลับ ตรวจสอบมาตรการอีกครั้งก่อนส่งต่อ"
+              : info.instruction}
         </p>
-        <div className="mt-6 flex flex-1 flex-col">{children}</div>
+        <div className="mt-5 flex flex-1 flex-col">{children}</div>
       </div>
     );
   };
 
+  // Work type plus one stage-specific fact, shown from the approval step on.
+  const summary = (label: string, value: string) => (
+    <dl className="grid grid-cols-2 gap-3 text-sm">
+      <div className="rounded-xl bg-background px-4 py-3">
+        <dt className="text-muted">ประเภทงาน</dt>
+        <dd className="mt-1 font-medium">{workTypeLabel ?? "-"}</dd>
+      </div>
+      <div className="rounded-xl bg-background px-4 py-3">
+        <dt className="text-muted">{label}</dt>
+        <dd className="mt-1 font-medium">{value}</dd>
+      </div>
+    </dl>
+  );
+
   // Primary action pinned to the bottom of each panel.
-  const footer = "mt-auto flex flex-col gap-3 pt-6 sm:flex-row";
+  const footer = "mt-auto flex flex-col gap-3 pt-5 sm:flex-row";
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr]">
       {/* Action panel: what the current role can do */}
-      <div className="flex flex-col rounded-3xl border border-border bg-surface p-7 sm:p-8">
+      <div className="flex flex-col rounded-3xl border border-border bg-surface p-6 sm:p-7">
         <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
           <p className="text-sm text-muted">
             {isDone ? "จำลองครบทุกขั้นตอนแล้ว" : `ขั้นที่ ${state.stage + 1} จาก ${DONE}`}
@@ -160,7 +177,7 @@ export function ApprovalSimulator() {
             0,
             <fieldset className="flex flex-1 flex-col">
               <legend className="text-sm font-medium">ประเภทงาน</legend>
-              <div className="mt-3 grid gap-2 sm:grid-cols-2">
+              <div className="mt-3 grid grid-cols-2 gap-2">
                 {workTypes.map((w) => {
                   const selected = state.workType === w.id;
                   return (
@@ -217,15 +234,6 @@ export function ApprovalSimulator() {
                   </label>
                 ))}
               </div>
-              {/* Space is always reserved so the notice never shifts the layout */}
-              <p
-                className={
-                  "mt-3 rounded-xl bg-accent/15 px-4 py-2.5 text-sm text-accent " +
-                  (state.returned ? "" : "invisible")
-                }
-              >
-                ผู้อนุมัติส่งกลับมาให้ประเมินใหม่ ตรวจสอบมาตรการอีกครั้ง
-              </p>
               <div className={footer}>
                 <button
                   type="button"
@@ -242,16 +250,7 @@ export function ApprovalSimulator() {
           {panel(
             2,
             <>
-              <dl className="grid grid-cols-2 gap-3 text-sm">
-                <div className="rounded-xl bg-background px-4 py-3">
-                  <dt className="text-muted">ประเภทงาน</dt>
-                  <dd className="mt-1 font-medium">{workTypeLabel ?? "-"}</dd>
-                </div>
-                <div className="rounded-xl bg-background px-4 py-3">
-                  <dt className="text-muted">มาตรการควบคุม</dt>
-                  <dd className="mt-1 font-medium">ครบ {controls.length} ข้อ</dd>
-                </div>
-              </dl>
+              {summary("มาตรการควบคุม", `ครบ ${controls.length} ข้อ`)}
               <div className={footer}>
                 <button
                   type="button"
@@ -274,10 +273,7 @@ export function ApprovalSimulator() {
           {panel(
             LAST_STEP,
             <>
-              <div className="rounded-xl bg-background px-4 py-3 text-sm">
-                <p className="text-muted">กำลังดำเนินงาน</p>
-                <p className="mt-1 font-medium">{workTypeLabel ?? "-"}</p>
-              </div>
+              {summary("สถานะ", "อนุมัติแล้ว เริ่มงานได้")}
               <div className={footer}>
                 <button
                   type="button"
@@ -292,21 +288,27 @@ export function ApprovalSimulator() {
 
           {panel(
             DONE,
-            <div className={footer}>
-              <button
-                type="button"
-                onClick={() => dispatch({ type: "reset" })}
-                className={btnPrimary}
-              >
-                เริ่มจำลองใหม่
-              </button>
-            </div>,
+            <>
+              {summary(
+                "ใช้เวลาจำลอง",
+                `${Math.floor(state.minutes / 60)} ชม. ${state.minutes % 60} นาที`,
+              )}
+              <div className={footer}>
+                <button
+                  type="button"
+                  onClick={() => dispatch({ type: "reset" })}
+                  className={btnPrimary}
+                >
+                  เริ่มจำลองใหม่
+                </button>
+              </div>
+            </>,
           )}
         </div>
       </div>
 
       {/* Live permit: status and approval steps */}
-      <div className="flex flex-col rounded-3xl border border-border bg-surface p-7 sm:p-8">
+      <div className="flex flex-col rounded-3xl border border-border bg-surface p-6 sm:p-7">
         <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-sm text-muted">ใบอนุญาตทำงาน</p>
@@ -327,7 +329,7 @@ export function ApprovalSimulator() {
           </span>
         </div>
 
-        <ol className="mt-6 flex flex-col gap-2.5">
+        <ol className="mb-5 mt-5 flex flex-col gap-3">
           {stages.slice(0, DONE).map((s, index) => (
             <li key={s.step} className="flex items-center gap-3">
               <StepMarker status={stepStatus(state.stage, index)} index={index} />
