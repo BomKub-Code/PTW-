@@ -59,21 +59,6 @@ export const steps = [
 ];
 
 // Sample data for the hero's illustrative permit card.
-export const previewPermit = {
-  number: "PTW-0001",
-  status: "รออนุมัติ",
-  fields: [
-    { label: "ประเภทงาน", value: "งานที่ก่อให้เกิดความร้อน" },
-    { label: "พื้นที่", value: "อาคารผลิต A" },
-  ],
-  steps: [
-    { title: "ยื่นคำขอ", status: "done" },
-    { title: "ประเมินความเสี่ยง", status: "done" },
-    { title: "อนุมัติ", status: "current" },
-    { title: "ดำเนินงานและปิด", status: "pending" },
-  ],
-} as const;
-
 export const roles = [
   {
     title: "ผู้ขอใบอนุญาต",

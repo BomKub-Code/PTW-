@@ -1,11 +1,10 @@
 import { LoginTrigger } from "@/components/login/login-trigger";
 import { delay } from "./motion";
-import { PermitPreview } from "./permit-preview";
 import { btnPrimary, btnSecondary } from "./styles";
 
 export function Hero() {
   return (
-    <section className="mx-auto grid max-w-6xl items-center gap-14 px-6 pb-24 pt-20 sm:pt-24 lg:grid-cols-[1.15fr_1fr]">
+    <section className="mx-auto max-w-6xl px-6 pb-24 pt-20 sm:pt-24">
       <div>
         <p className="animate-fade-up inline-flex items-center rounded-full border border-border px-3.5 py-1 text-xs font-medium text-accent">
           Permit to Work Management
@@ -35,12 +34,6 @@ export function Hero() {
           <a href="#workflow" className={btnSecondary + " w-full sm:w-auto"}>
             ดูขั้นตอนการทำงาน
           </a>
-        </div>
-      </div>
-
-      <div className="animate-fade-up" style={delay(350)}>
-        <div className="animate-float">
-          <PermitPreview />
         </div>
       </div>
     </section>
