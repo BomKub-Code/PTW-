@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LoginForm } from "@/components/login/login-form";
+import { LoginStage } from "@/components/login/login-stage";
 
 export const metadata: Metadata = {
   title: "เข้าสู่ระบบ | PTW",
@@ -20,42 +20,7 @@ export default function LoginPage() {
         </nav>
       </header>
 
-      <main className="flex flex-1 items-center justify-center px-4 py-10 sm:px-6 sm:py-16">
-        <div className="w-full max-w-sm">
-          <div className="mb-8 text-center">
-            <p className="text-sm font-medium text-accent">Permit to Work</p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight">
-              เข้าสู่ระบบ
-            </h1>
-            <p className="mt-2 text-sm text-muted">
-              ลงชื่อเข้าใช้เพื่อจัดการใบอนุญาตทำงานของคุณ
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
-            <LoginForm />
-          </div>
-
-          <p className="mt-6 text-center text-sm text-muted">
-            ยังไม่มีบัญชี?{" "}
-            <Link
-              href="/register"
-              className="font-medium text-accent transition-opacity duration-200 hover:underline"
-            >
-              สมัครสมาชิก
-            </Link>
-          </p>
-
-          <p className="mt-4 text-center text-sm text-muted">
-            <Link
-              href="/"
-              className="transition-colors duration-200 hover:text-foreground"
-            >
-              ← กลับหน้าแรก
-            </Link>
-          </p>
-        </div>
-      </main>
+      <LoginStage />
     </div>
   );
 }
