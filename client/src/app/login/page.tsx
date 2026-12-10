@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { LoginForm } from "@/components/login/login-form";
 
 export const metadata: Metadata = {
@@ -18,7 +17,6 @@ export default function LoginPage() {
             </span>
             <span className="text-base font-semibold tracking-tight">PTW</span>
           </Link>
-          <ThemeToggle />
         </nav>
       </header>
 

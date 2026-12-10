@@ -13,20 +13,9 @@ export const metadata: Metadata = {
   description: "ระบบจัดการใบอนุญาตทำงาน (Permit to Work)",
 };
 
-// Runs before first paint so the saved theme is applied without a flash.
-// Falls back to the system preference when nothing is saved.
-const themeScript = `(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark');}catch(e){}})();`;
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="th"
-      suppressHydrationWarning
-      className={`${kanit.variable} motion-safe:scroll-smooth`}
-    >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
+    <html lang="th" className={`${kanit.variable} motion-safe:scroll-smooth`}>
       <body>{children}</body>
     </html>
   );

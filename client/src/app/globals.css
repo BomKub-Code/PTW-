@@ -1,9 +1,6 @@
 @import "tailwindcss";
 
-/* Class-based dark mode: toggled by adding/removing `.dark` on <html> */
-@custom-variant dark (&:where(.dark, .dark *));
-
-/* Light: pale mask-green base, deep green primary, copper accent */
+/* Pale mask-green base, deep green primary, copper accent */
 :root {
   --background: #eef6f1;
   --surface: #ffffff;
@@ -12,23 +9,9 @@
   --border: #c9ded2;
   --primary: #1d6b43;
   --primary-foreground: #ffffff;
-  --button-foreground: #000000;
+  --button-foreground: #ffffff;
   --accent: #b8781f;
   color-scheme: light;
-}
-
-/* Dark: green solder mask, silkscreen-white text, ENIG gold primary, copper accent */
-.dark {
-  --background: #0b3320;
-  --surface: #0f4029;
-  --foreground: #f1f7f3;
-  --muted: #9fc3ae;
-  --border: #1f5a3e;
-  --primary: #d4a72c;
-  --primary-foreground: #0b3320;
-  --button-foreground: #0b3320;
-  --accent: #d0834a;
-  color-scheme: dark;
 }
 
 @theme inline {
