@@ -1,5 +1,11 @@
 export type StepStatus = "done" | "current" | "pending";
 
+export const stepStatusLabel: Record<StepStatus, string> = {
+  done: "เสร็จแล้ว",
+  current: "กำลังดำเนินการ",
+  pending: "ยังไม่เริ่ม",
+};
+
 function CheckIcon() {
   return (
     <svg

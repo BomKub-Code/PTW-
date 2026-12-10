@@ -5,6 +5,7 @@ import { Footer } from "@/components/landing/footer";
 import { Hero } from "@/components/landing/hero";
 import { Navbar } from "@/components/landing/navbar";
 import { RolesSection } from "@/components/landing/roles-section";
+import { SimulatorSection } from "@/components/landing/simulator-section";
 import { WorkflowSection } from "@/components/landing/workflow-section";
 
 export default function Home() {
@@ -14,6 +15,7 @@ export default function Home() {
         <Navbar />
         <main className="flex-1">
           <Hero />
+          <SimulatorSection />
           <FeaturesSection />
           <WorkflowSection />
           <RolesSection />

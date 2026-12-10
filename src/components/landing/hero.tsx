@@ -1,6 +1,6 @@
 import { LoginTrigger } from "@/components/login/login-trigger";
 import { delay } from "./motion";
-import { ApprovalSimulator } from "./approval-simulator";
+import { PermitPreview } from "./permit-preview";
 import { btnPrimary, btnSecondary } from "./styles";
 
 export function Hero() {
@@ -38,12 +38,10 @@ export function Hero() {
         </div>
       </div>
 
-      <div
-        id="simulator"
-        className="animate-fade-up scroll-mt-24"
-        style={delay(350)}
-      >
-        <ApprovalSimulator />
+      <div className="animate-fade-up" style={delay(350)}>
+        <div className="animate-float">
+          <PermitPreview />
+        </div>
       </div>
     </section>
   );
