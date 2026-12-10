@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { LoginTrigger } from "@/components/login/login-trigger";
 import { navLinks } from "./content";
 import { MobileMenu } from "./mobile-menu";
 import { btnNav } from "./styles";
@@ -29,7 +28,7 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <LoginTrigger className={btnNav}>เข้าสู่ระบบ</LoginTrigger>
+          <Link href="/login" className={btnNav}>เข้าสู่ระบบ</Link>
           <MobileMenu />
         </div>
       </nav>

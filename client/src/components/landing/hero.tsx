@@ -1,4 +1,4 @@
-import { LoginTrigger } from "@/components/login/login-trigger";
+import Link from "next/link";
 import { delay } from "./motion";
 import { PermitPreview } from "./permit-preview";
 import { btnPrimary, btnSecondary } from "./styles";
@@ -29,9 +29,9 @@ export function Hero() {
           className="animate-fade-up mt-8 flex flex-col sm:mt-10 gap-3 sm:flex-row"
           style={delay(300)}
         >
-          <LoginTrigger className={btnPrimary + " w-full sm:w-auto"}>
+          <Link href="/login" className={btnPrimary + " w-full sm:w-auto"}>
             เข้าสู่ระบบ
-          </LoginTrigger>
+          </Link>
           <a href="#workflow" className={btnSecondary + " w-full sm:w-auto"}>
             ดูขั้นตอนการทำงาน
           </a>
