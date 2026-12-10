@@ -5,23 +5,12 @@ import { stages, workTypes, type WorkTypeId } from "./simulator-data";
 import { StepMarker, type StepStatus } from "./step-marker";
 import { btnPrimary, btnSecondary } from "./styles";
 
-type LogTone = "neutral" | "good" | "warn";
-
-type LogEntry = {
-  id: number;
-  time: string;
-  actor: string;
-  text: string;
-  tone: LogTone;
-};
-
 type State = {
   stage: number;
   workType: WorkTypeId | null;
   checked: string[];
   returned: boolean;
   minutes: number; // simulated clock, minutes after 08:00
-  log: LogEntry[];
 };
 
 type Action =
@@ -44,32 +33,10 @@ const initialState: State = {
   checked: [],
   returned: false,
   minutes: 0,
-  log: [],
 };
 
-function formatTime(minutes: number) {
-  const total = 8 * 60 + minutes;
-  const h = Math.floor(total / 60) % 24;
-  const m = total % 60;
-  return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
-}
-
-function advance(
-  state: State,
-  next: Partial<State>,
-  elapsed: number,
-  entry: Omit<LogEntry, "id" | "time">,
-): State {
-  const minutes = state.minutes + elapsed;
-  return {
-    ...state,
-    ...next,
-    minutes,
-    log: [
-      { ...entry, id: state.log.length, time: formatTime(minutes) },
-      ...state.log,
-    ],
-  };
+function advance(state: State, next: Partial<State>, elapsed: number): State {
+  return { ...state, ...next, minutes: state.minutes + elapsed };
 }
 
 function controlsFor(id: WorkTypeId | null): readonly string[] {
@@ -83,12 +50,7 @@ function reducer(state: State, action: Action): State {
 
     case "submit": {
       if (state.stage !== 0 || !state.workType) return state;
-      const label = workTypes.find((w) => w.id === state.workType)?.label;
-      return advance(state, { stage: 1 }, 5, {
-        actor: stages[0].role,
-        text: `ยื่นคำขอ${label}`,
-        tone: "neutral",
-      });
+      return advance(state, { stage: 1 }, 5);
     }
 
     case "toggleControl": {
@@ -106,36 +68,20 @@ function reducer(state: State, action: Action): State {
       ) {
         return state;
       }
-      return advance(state, { stage: 2, returned: false }, 20, {
-        actor: stages[1].role,
-        text: "ยืนยันมาตรการควบคุมความเสี่ยงครบทุกข้อ",
-        tone: "good",
-      });
+      return advance(state, { stage: 2, returned: false }, 20);
     }
 
     case "approve":
       if (state.stage !== 2) return state;
-      return advance(state, { stage: 3 }, 15, {
-        actor: stages[2].role,
-        text: "อนุมัติใบอนุญาต เริ่มงานได้",
-        tone: "good",
-      });
+      return advance(state, { stage: 3 }, 15);
 
     case "sendBack":
       if (state.stage !== 2) return state;
-      return advance(state, { stage: 1, checked: [], returned: true }, 10, {
-        actor: stages[2].role,
-        text: "ส่งกลับให้ประเมินความเสี่ยงใหม่",
-        tone: "warn",
-      });
+      return advance(state, { stage: 1, checked: [], returned: true }, 10);
 
     case "close":
       if (state.stage !== LAST_STEP) return state;
-      return advance(state, { stage: DONE }, 240, {
-        actor: stages[LAST_STEP].role,
-        text: "ตรวจพื้นที่และปิดใบอนุญาตเรียบร้อย",
-        tone: "good",
-      });
+      return advance(state, { stage: DONE }, 240);
 
     case "reset":
       return initialState;
@@ -147,12 +93,6 @@ function stepStatus(stage: number, index: number): StepStatus {
   if (index === stage) return "current";
   return "pending";
 }
-
-const toneDot: Record<LogTone, string> = {
-  neutral: "bg-muted",
-  good: "bg-primary",
-  warn: "bg-accent",
-};
 
 const disabledFx = "disabled:cursor-not-allowed disabled:opacity-50";
 
@@ -184,7 +124,7 @@ export function ApprovalSimulator() {
         </h3>
         <p className="mt-2 text-muted">
           {stage === DONE
-            ? `ใช้เวลาจำลองทั้งหมด ${Math.floor(state.minutes / 60)} ชั่วโมง ${state.minutes % 60} นาที ทุกขั้นตอนถูกบันทึกไว้ในประวัติด้านขวา`
+            ? `ใช้เวลาจำลองทั้งหมด ${Math.floor(state.minutes / 60)} ชั่วโมง ${state.minutes % 60} นาที`
             : info.instruction}
         </p>
         <div className="mt-6 flex flex-1 flex-col">{children}</div>
@@ -365,7 +305,7 @@ export function ApprovalSimulator() {
         </div>
       </div>
 
-      {/* Live permit: status, steps and audit trail */}
+      {/* Live permit: status and approval steps */}
       <div className="flex flex-col rounded-3xl border border-border bg-surface p-7 sm:p-8">
         <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -397,43 +337,18 @@ export function ApprovalSimulator() {
           ))}
         </ol>
 
-        <div className="mt-6 flex flex-1 flex-col border-t border-border pt-5">
-          <div className="flex items-center justify-between gap-3">
-            <p className="text-sm font-medium">ประวัติการดำเนินการ</p>
-            <button
-              type="button"
-              onClick={() => dispatch({ type: "reset" })}
-              className={
-                "text-sm text-muted underline-offset-4 hover:text-foreground hover:underline " +
-                (state.log.length > 0 && !isDone ? "" : "invisible")
-              }
-            >
-              เริ่มใหม่
-            </button>
-          </div>
-          {/* Fixed-height list: new entries scroll instead of growing the card */}
-          <div className="mt-3 h-48 overflow-y-auto pr-1 lg:h-auto lg:min-h-48 lg:flex-1 lg:basis-0">
-            {state.log.length === 0 ? (
-              <p className="text-sm text-muted">ยังไม่มีรายการ เริ่มจากยื่นคำขอทางซ้าย</p>
-            ) : (
-              <ul className="flex flex-col gap-3">
-                {state.log.map((entry) => (
-                  <li key={entry.id} className="animate-fade-up flex gap-3 text-sm">
-                    <span
-                      aria-hidden="true"
-                      className={"mt-1.5 size-2 shrink-0 rounded-full " + toneDot[entry.tone]}
-                    />
-                    <div className="min-w-0">
-                      <p>{entry.text}</p>
-                      <p className="text-xs text-muted">
-                        {entry.time} · {entry.actor}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-border pt-5">
+          <p className="text-sm text-muted">จำลองเท่านั้น ไม่มีการบันทึกข้อมูลจริง</p>
+          <button
+            type="button"
+            onClick={() => dispatch({ type: "reset" })}
+            className={
+              "shrink-0 text-sm text-muted underline-offset-4 hover:text-foreground hover:underline " +
+              (state.stage > 0 && !isDone ? "" : "invisible")
+            }
+          >
+            เริ่มใหม่
+          </button>
         </div>
       </div>
     </div>
