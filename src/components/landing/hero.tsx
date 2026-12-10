@@ -1,29 +1,34 @@
-import Link from "next/link";
+import { LoginTrigger } from "@/components/login/login-trigger";
+import { PermitPreview } from "./permit-preview";
 import { btnPrimary, btnSecondary } from "./styles";
 
 export function Hero() {
   return (
-    <section className="mx-auto max-w-4xl px-6 pb-24 pt-24 text-center sm:pt-32">
-      <p className="mx-auto inline-flex items-center rounded-full border border-border px-3 py-1 text-xs font-medium text-accent">
-        Permit to Work Management
-      </p>
-      <h1 className="mt-6 text-4xl font-semibold leading-[1.1] tracking-tight sm:text-6xl">
-        จัดการใบอนุญาตทำงาน
-        <br className="hidden sm:block" />
-        <span className="text-muted">อย่างปลอดภัยและเป็นระบบ</span>
-      </h1>
-      <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-        ยื่น ประเมิน อนุมัติ และติดตามใบอนุญาตทำงานทุกประเภทได้ในที่เดียว
-        ลดความผิดพลาดจากเอกสาร และตรวจสอบย้อนหลังได้ทุกขั้นตอน
-      </p>
-      <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-        <Link href="/login" className={btnPrimary + " w-full sm:w-auto"}>
-          เข้าสู่ระบบ
-        </Link>
-        <a href="#workflow" className={btnSecondary + " w-full sm:w-auto"}>
-          ดูขั้นตอนการทำงาน
-        </a>
+    <section className="mx-auto grid max-w-6xl items-center gap-14 px-6 pb-24 pt-20 sm:pt-24 lg:grid-cols-[1.15fr_1fr]">
+      <div>
+        <p className="inline-flex items-center rounded-full border border-border px-3.5 py-1 text-xs font-medium text-accent">
+          Permit to Work Management
+        </p>
+        <h1 className="mt-6 text-4xl font-semibold leading-[1.15] tracking-tight sm:text-5xl lg:text-[56px]">
+          จัดการใบอนุญาตทำงาน
+          <br className="hidden sm:block" />
+          <span className="text-muted">อย่างปลอดภัยและเป็นระบบ</span>
+        </h1>
+        <p className="mt-6 max-w-xl text-base font-light leading-relaxed text-muted sm:text-lg">
+          ยื่น ประเมิน อนุมัติ และติดตามใบอนุญาตทำงานทุกประเภทได้ในที่เดียว
+          ลดความผิดพลาดจากเอกสาร และตรวจสอบย้อนหลังได้ทุกขั้นตอน
+        </p>
+        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+          <LoginTrigger className={btnPrimary + " w-full sm:w-auto"}>
+            เข้าสู่ระบบ
+          </LoginTrigger>
+          <a href="#workflow" className={btnSecondary + " w-full sm:w-auto"}>
+            ดูขั้นตอนการทำงาน
+          </a>
+        </div>
       </div>
+
+      <PermitPreview />
     </section>
   );
 }

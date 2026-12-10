@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { LoginTrigger } from "@/components/login/login-trigger";
 import { navLinks } from "./content";
 import { btnNav } from "./styles";
 
@@ -29,9 +30,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Link href="/login" className={btnNav}>
-            Login
-          </Link>
+          <LoginTrigger className={btnNav}>เข้าสู่ระบบ</LoginTrigger>
         </div>
       </nav>
     </header>
