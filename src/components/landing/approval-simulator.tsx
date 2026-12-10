@@ -120,64 +120,63 @@ export function ApprovalSimulator() {
           (active ? "animate-fade-up" : "invisible")
         }
       >
-        <h3 className="text-2xl font-semibold tracking-tight">
-          {stage === DONE ? "ปิดใบอนุญาตเรียบร้อย" : info.step}
-        </h3>
-        <p className={"mt-2 " + (sentBack ? "text-accent" : "text-muted")}>
-          {stage === DONE
-            ? "ทุกบทบาททำงานครบ ใบอนุญาตถูกปิดเรียบร้อย"
-            : sentBack
-              ? "ถูกส่งกลับ ตรวจสอบมาตรการอีกครั้งก่อนส่งต่อ"
-              : info.instruction}
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+          <h3 className="text-xl font-semibold tracking-tight">
+            {stage === DONE ? "ปิดใบอนุญาตเรียบร้อย" : info.step}
+          </h3>
+          <span className="rounded-full border border-border px-3 py-1 text-xs">
+            {stage === DONE ? (
+              "ครบทุกบทบาท"
+            ) : (
+              <>
+                คุณคือ <span className="font-medium text-primary">{info.role}</span>
+              </>
+            )}
+          </span>
+        </div>
+        {/* Both texts share one cell so a send-back never changes the height */}
+        <p className="mt-1.5 grid text-sm">
+          <span className={"text-muted [grid-area:1/1] " + (sentBack ? "invisible" : "")}>
+            {stage === DONE ? "ทุกบทบาททำงานครบ ใบอนุญาตถูกปิดเรียบร้อย" : info.instruction}
+          </span>
+          {stage === 1 && (
+            <span className={"text-accent [grid-area:1/1] " + (sentBack ? "" : "invisible")}>
+              ถูกส่งกลับ ตรวจสอบมาตรการอีกครั้งก่อนส่งต่อ
+            </span>
+          )}
         </p>
-        <div className="mt-5 flex flex-1 flex-col">{children}</div>
+        <div className="mt-4 flex flex-1 flex-col">{children}</div>
       </div>
     );
   };
 
   // Work type plus one stage-specific fact, shown from the approval step on.
   const summary = (label: string, value: string) => (
-    <dl className="grid grid-cols-2 gap-3 text-sm">
-      <div className="rounded-xl bg-background px-4 py-3">
+    <dl className="grid grid-cols-2 gap-2 text-sm">
+      <div className="rounded-xl bg-background px-3 py-2.5">
         <dt className="text-muted">ประเภทงาน</dt>
-        <dd className="mt-1 font-medium">{workTypeLabel ?? "-"}</dd>
+        <dd className="mt-0.5 font-medium">{workTypeLabel ?? "-"}</dd>
       </div>
-      <div className="rounded-xl bg-background px-4 py-3">
+      <div className="rounded-xl bg-background px-3 py-2.5">
         <dt className="text-muted">{label}</dt>
-        <dd className="mt-1 font-medium">{value}</dd>
+        <dd className="mt-0.5 font-medium">{value}</dd>
       </div>
     </dl>
   );
 
   // Primary action pinned to the bottom of each panel.
-  const footer = "mt-auto flex flex-col gap-3 pt-5 sm:flex-row";
+  const footer = "mt-auto flex flex-wrap gap-2 pt-4";
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr]">
+    <div className="grid gap-4 lg:grid-cols-[1.1fr_1fr] lg:gap-5">
       {/* Action panel: what the current role can do */}
-      <div className="flex flex-col rounded-3xl border border-border bg-surface p-6 sm:p-7">
-        <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-          <p className="text-sm text-muted">
-            {isDone ? "จำลองครบทุกขั้นตอนแล้ว" : `ขั้นที่ ${state.stage + 1} จาก ${DONE}`}
-          </p>
-          <span className="rounded-full border border-border px-3 py-1 text-sm">
-            {isDone ? (
-              "ครบทุกบทบาท"
-            ) : (
-              <>
-                คุณกำลังเล่นเป็น{" "}
-                <span className="font-medium text-primary">{current.role}</span>
-              </>
-            )}
-          </span>
-        </div>
-
-        <div className="mt-5 grid flex-1">
+      <div className="flex flex-col rounded-3xl border border-border bg-surface p-5 sm:p-6">
+        <div className="grid flex-1">
           {panel(
             0,
             <fieldset className="flex flex-1 flex-col">
               <legend className="text-sm font-medium">ประเภทงาน</legend>
-              <div className="mt-3 grid grid-cols-2 gap-2">
+              <div className="mt-2 grid grid-cols-2 gap-2">
                 {workTypes.map((w) => {
                   const selected = state.workType === w.id;
                   return (
@@ -187,7 +186,7 @@ export function ApprovalSimulator() {
                       aria-pressed={selected}
                       onClick={() => dispatch({ type: "selectWorkType", id: w.id })}
                       className={
-                        "min-h-11 rounded-xl border px-4 py-2.5 text-left text-sm transition-colors duration-200 " +
+                        "min-h-10 rounded-xl border px-3 py-2 text-left text-sm transition-colors duration-200 " +
                         (selected
                           ? "border-primary bg-primary/10 font-medium text-primary"
                           : "border-border hover:border-primary/60")
@@ -217,12 +216,12 @@ export function ApprovalSimulator() {
               <legend className="text-sm font-medium">
                 มาตรการควบคุม: {workTypeLabel ?? "-"}
               </legend>
-              <div className="mt-3 flex flex-col gap-2">
+              <div className="mt-2 flex flex-col gap-2">
                 {/* Placeholder rows keep the height before a work type is chosen */}
                 {(controls.length ? controls : ["", "", ""]).map((control, i) => (
                   <label
                     key={control || i}
-                    className="flex min-h-11 items-center gap-3 rounded-xl border border-border px-4 py-2.5 text-sm transition-colors duration-200 has-[:checked]:border-primary has-[:checked]:bg-primary/5"
+                    className="flex min-h-10 items-center gap-3 rounded-xl border border-border px-3 py-2 text-sm transition-colors duration-200 has-[:checked]:border-primary has-[:checked]:bg-primary/5"
                   >
                     <input
                       type="checkbox"
@@ -308,7 +307,7 @@ export function ApprovalSimulator() {
       </div>
 
       {/* Live permit: status and approval steps */}
-      <div className="flex flex-col rounded-3xl border border-border bg-surface p-6 sm:p-7">
+      <div className="flex flex-col rounded-3xl border border-border bg-surface p-5 sm:p-6">
         <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-sm text-muted">ใบอนุญาตทำงาน</p>
@@ -329,7 +328,7 @@ export function ApprovalSimulator() {
           </span>
         </div>
 
-        <ol className="mb-5 mt-5 flex flex-col gap-3">
+        <ol className="mb-4 mt-4 flex flex-col gap-2.5">
           {stages.slice(0, DONE).map((s, index) => (
             <li key={s.step} className="flex items-center gap-3">
               <StepMarker status={stepStatus(state.stage, index)} index={index} />
@@ -339,7 +338,7 @@ export function ApprovalSimulator() {
           ))}
         </ol>
 
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-border pt-5">
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-border pt-4">
           <p className="text-sm text-muted">จำลองเท่านั้น ไม่มีการบันทึกข้อมูลจริง</p>
           <button
             type="button"
