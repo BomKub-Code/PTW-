@@ -14,7 +14,7 @@ export function CtaSection() {
               เข้าสู่ระบบเพื่อยื่นคำขอและติดตามใบอนุญาตของคุณ
             </p>
           </div>
-          <LoginTrigger className="inline-flex shrink-0 items-center justify-center rounded-full bg-background px-5 py-2.5 text-sm font-medium text-black transition-opacity duration-200 hover:opacity-90 dark:text-foreground">
+          <LoginTrigger className="inline-flex shrink-0 items-center justify-center rounded-full bg-background px-5 py-2.5 text-sm font-medium text-black transition-opacity duration-200 hover:opacity-90">
             เข้าสู่ระบบ
           </LoginTrigger>
         </Reveal>
