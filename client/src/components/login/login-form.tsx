@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import { login, type LoginState } from "@/app/login/actions";
 import {
   errorClass,
@@ -9,14 +9,29 @@ import {
   submitClass,
   successClass,
 } from "./auth-styles";
+import { authStatus, type AuthStatus } from "./auth-status";
 
 const initialState: LoginState = {};
 
-export function LoginForm() {
+type LoginFormProps = {
+  onStatus?: (status: AuthStatus) => void;
+};
+
+export function LoginForm({ onStatus }: LoginFormProps) {
   const [state, formAction, isPending] = useActionState(login, initialState);
 
+  useEffect(() => {
+    onStatus?.(authStatus(state, isPending));
+  }, [state, isPending, onStatus]);
+
   return (
-    <form action={formAction} className="flex flex-col gap-5">
+    <form
+      action={formAction}
+      onInput={() => onStatus?.("idle")}
+      // Fires when the browser's own validation blocks the submit
+      onInvalid={() => onStatus?.("error")}
+      className="flex flex-col gap-5"
+    >
       <div className="flex flex-col gap-1.5">
         <label htmlFor="login-email" className={labelClass}>
           อีเมล
