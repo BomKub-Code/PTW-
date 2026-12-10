@@ -10,7 +10,7 @@ export default function RegisterPage() {
   return (
     <div className="flex flex-1 flex-col">
       <header className="border-b border-border/70 bg-background/80 backdrop-blur-md">
-        <nav className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-6">
+        <nav className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
           <Link href="/" className="flex items-center gap-2">
             <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-xs font-bold text-primary-foreground">
               P
@@ -20,7 +20,7 @@ export default function RegisterPage() {
         </nav>
       </header>
 
-      <main className="flex flex-1 items-center justify-center px-6 py-16">
+      <main className="flex flex-1 items-center justify-center px-4 py-10 sm:px-6 sm:py-16">
         <div className="w-full max-w-sm">
           <div className="mb-8 text-center">
             <p className="text-sm font-medium text-accent">Permit to Work</p>
@@ -32,7 +32,7 @@ export default function RegisterPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-border bg-surface p-8">
+          <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
             <RegisterForm />
           </div>
 

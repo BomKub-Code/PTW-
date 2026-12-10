@@ -5,13 +5,13 @@ import { btnPrimary, btnSecondary } from "./styles";
 
 export function Hero() {
   return (
-    <section className="mx-auto grid max-w-6xl items-center gap-14 px-6 pb-24 pt-20 sm:pt-24 lg:grid-cols-[1.15fr_1fr]">
+    <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-12 sm:gap-14 sm:px-6 sm:pb-24 sm:pt-24 lg:grid-cols-[1.15fr_1fr]">
       <div>
         <p className="animate-fade-up inline-flex items-center rounded-full border border-border px-3.5 py-1 text-xs font-medium text-accent">
           Permit to Work Management
         </p>
         <h1
-          className="animate-fade-up mt-6 text-4xl font-semibold leading-[1.15] tracking-tight sm:text-5xl lg:text-[56px]"
+          className="animate-fade-up mt-6 text-[32px] font-semibold leading-[1.2] tracking-tight sm:text-5xl lg:text-[42px] xl:text-5xl"
           style={delay(100)}
         >
           จัดการใบอนุญาตทำงาน
@@ -26,7 +26,7 @@ export function Hero() {
           ลดความผิดพลาดจากเอกสาร และตรวจสอบย้อนหลังได้ทุกขั้นตอน
         </p>
         <div
-          className="animate-fade-up mt-10 flex flex-col gap-3 sm:flex-row"
+          className="animate-fade-up mt-8 flex flex-col sm:mt-10 gap-3 sm:flex-row"
           style={delay(300)}
         >
           <LoginTrigger className={btnPrimary + " w-full sm:w-auto"}>
@@ -38,7 +38,10 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="animate-fade-up" style={delay(350)}>
+      <div
+        className="animate-fade-up mx-auto w-full max-w-lg lg:max-w-none"
+        style={delay(350)}
+      >
         <div className="animate-float">
           <PermitPreview />
         </div>

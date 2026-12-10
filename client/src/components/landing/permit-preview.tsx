@@ -10,7 +10,7 @@ export function PermitPreview() {
     <div
       aria-label="ตัวอย่างใบอนุญาตทำงาน"
       role="img"
-      className="rounded-3xl border border-border bg-surface p-7 shadow-[0_24px_48px_rgba(14,46,32,0.08)]"
+      className="rounded-3xl border border-border bg-surface p-5 sm:p-7 shadow-[0_24px_48px_rgba(14,46,32,0.08)]"
     >
       <div className="flex items-center justify-between gap-3">
         <div>
@@ -22,7 +22,7 @@ export function PermitPreview() {
         </span>
       </div>
 
-      <div className="mt-5 grid grid-cols-2 gap-3">
+      <div className="mt-5 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
         {fields.map((field) => (
           <div
             key={field.label}

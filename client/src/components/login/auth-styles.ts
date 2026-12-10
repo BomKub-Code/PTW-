@@ -1,7 +1,7 @@
 // Shared classes for the login and register forms.
 
 export const inputClass =
-  "w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground outline-none transition-colors duration-200 placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/30";
+  "w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-base text-foreground outline-none sm:text-sm transition-colors duration-200 placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/30";
 
 export const labelClass = "text-sm font-medium";
 

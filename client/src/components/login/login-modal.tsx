@@ -55,7 +55,7 @@ export function LoginModalProvider({ children }: { children: ReactNode }) {
         }}
         className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-sm overflow-y-auto rounded-2xl border border-border bg-surface p-0 text-foreground shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm transition-[opacity,transform] duration-200 opacity-0 scale-95 open:opacity-100 open:scale-100 starting:open:opacity-0 starting:open:scale-95"
       >
-        <div className="p-8">
+        <div className="p-6 sm:p-8">
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-sm font-medium text-accent">Permit to Work</p>
@@ -70,7 +70,7 @@ export function LoginModalProvider({ children }: { children: ReactNode }) {
               type="button"
               onClick={close}
               aria-label="ปิด"
-              className="inline-flex size-8 shrink-0 items-center justify-center rounded-full text-muted transition-colors duration-200 hover:bg-background hover:text-foreground"
+              className="inline-flex size-10 shrink-0 items-center justify-center rounded-full text-muted transition-colors duration-200 hover:bg-background hover:text-foreground"
             >
               <svg
                 aria-hidden="true"
