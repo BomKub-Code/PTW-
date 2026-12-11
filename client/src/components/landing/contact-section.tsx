@@ -1,12 +1,6 @@
 import { ContactForm } from "./contact-form";
-import { contactInfo, demoPerks } from "./content";
+import { contactChannels as channels, demoPerks } from "./content";
 import { Reveal } from "./reveal";
-
-const channels = [
-  { label: "อีเมล", value: contactInfo.email, href: `mailto:${contactInfo.email}` },
-  { label: "โทร", value: contactInfo.phone, href: `tel:${contactInfo.phone.replace(/[^0-9+]/g, "")}` },
-  { label: "LINE", value: contactInfo.line, href: contactInfo.lineUrl },
-].filter((channel) => channel.value);
 
 export function ContactSection() {
   return (

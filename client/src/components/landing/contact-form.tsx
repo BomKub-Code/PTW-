@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { requestDemo, type DemoRequestState } from "./contact-actions";
 import { companySizes } from "./content";
@@ -162,6 +163,14 @@ export function ContactForm() {
       >
         {isPending ? "กำลังส่ง..." : "ขอเดโมฟรี"}
       </button>
+
+      <p className="text-center text-xs leading-relaxed text-muted">
+        เราใช้ข้อมูลนี้เพื่อติดต่อกลับเรื่องการสาธิตระบบเท่านั้น
+        <br className="hidden sm:block" /> อ่านรายละเอียดใน{" "}
+        <Link href="/privacy" className="font-medium text-primary underline">
+          นโยบายความเป็นส่วนตัว
+        </Link>
+      </p>
     </form>
   );
 }
