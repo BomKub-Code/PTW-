@@ -115,6 +115,23 @@ export const contactInfo = {
   lineUrl: "", // e.g. "https://line.me/R/ti/p/@ptw"
 };
 
+// Contact channels that have a value, ready to render as links.
+export const contactChannels = [
+  { label: "อีเมล", value: contactInfo.email, href: `mailto:${contactInfo.email}` },
+  { label: "โทร", value: contactInfo.phone, href: `tel:${contactInfo.phone.replace(/[^0-9+]/g, "")}` },
+  { label: "LINE", value: contactInfo.line, href: contactInfo.lineUrl },
+].filter((channel) => channel.value);
+
+// Shown in the footer and the privacy policy.
+// TODO: ใส่ชื่อนิติบุคคลและที่อยู่จริง
+export const companyInfo = {
+  name: "", // e.g. "บริษัท ตัวอย่าง จำกัด"
+  address: "",
+  copyrightYear: 2026,
+  // TODO: อัปเดตวันที่ทุกครั้งที่แก้นโยบายความเป็นส่วนตัว
+  privacyUpdated: "11 ธันวาคม 2569",
+};
+
 // What a prospect gets from a demo. Edit to match what the team offers.
 export const demoPerks = [
   "สาธิตระบบกับขั้นตอนการอนุมัติขององค์กรคุณ",
