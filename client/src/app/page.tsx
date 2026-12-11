@@ -1,4 +1,4 @@
-import { CtaSection } from "@/components/landing/cta-section";
+import { ContactSection } from "@/components/landing/contact-section";
 import { FeaturesSection } from "@/components/landing/features-section";
 import { Footer } from "@/components/landing/footer";
 import { Hero } from "@/components/landing/hero";
@@ -17,7 +17,7 @@ export default function Home() {
         <FeaturesSection />
         <WorkflowSection />
         <RolesSection />
-        <CtaSection />
+        <ContactSection />
       </main>
       <Footer />
     </div>

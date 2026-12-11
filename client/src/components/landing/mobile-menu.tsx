@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { navLinks } from "./content";
 
@@ -56,6 +57,14 @@ export function MobileMenu() {
             </a>
           </li>
         ))}
+        <li className="border-t border-border/70">
+          <Link
+            href="/login"
+            className="block py-3 text-base font-medium text-primary"
+          >
+            เข้าสู่ระบบ
+          </Link>
+        </li>
       </ul>
     </div>
   );
