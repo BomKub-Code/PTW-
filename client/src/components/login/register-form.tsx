@@ -13,35 +13,11 @@ import { authStatus, type AuthStatus } from "./auth-status";
 
 const initialState: RegisterState = {};
 
-export type RegisterDraft = {
-  name: string;
-  email: string;
-  /** How many of the five requirements are met. */
-  filled: number;
-};
-
-function readDraft(form: HTMLFormElement): RegisterDraft {
-  const data = new FormData(form);
-  const name = String(data.get("name") ?? "");
-  const email = String(data.get("email") ?? "");
-  const password = String(data.get("password") ?? "");
-  const longEnough = password.length >= 8;
-  const filled = [
-    name.trim(),
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email),
-    longEnough,
-    longEnough && password === data.get("confirmPassword"),
-    data.get("terms") === "on",
-  ].filter(Boolean).length;
-  return { name, email, filled };
-}
-
 type RegisterFormProps = {
   onStatus?: (status: AuthStatus) => void;
-  onDraft?: (draft: RegisterDraft) => void;
 };
 
-export function RegisterForm({ onStatus, onDraft }: RegisterFormProps) {
+export function RegisterForm({ onStatus }: RegisterFormProps) {
   const [state, formAction, isPending] = useActionState(register, initialState);
 
   useEffect(() => {
@@ -51,18 +27,9 @@ export function RegisterForm({ onStatus, onDraft }: RegisterFormProps) {
   return (
     <form
       action={formAction}
-      // onInput, not onChange: React skips onChange after the form has been reset
-      onInput={(event) => {
-        onStatus?.("idle");
-        onDraft?.(readDraft(event.currentTarget));
-      }}
+      onInput={() => onStatus?.("idle")}
       // Fires when the browser's own validation blocks the submit
       onInvalid={() => onStatus?.("error")}
-      // React resets the form after an action; read it once that has happened
-      onReset={(event) => {
-        const form = event.currentTarget;
-        setTimeout(() => onDraft?.(readDraft(form)));
-      }}
       className="flex flex-col gap-5"
     >
       <div className="flex flex-col gap-1.5">
@@ -136,7 +103,7 @@ export function RegisterForm({ onStatus, onDraft }: RegisterFormProps) {
           required
           className="mt-0.5 size-4 accent-primary"
         />
-        <span>ฉันยอมรับข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัว</span>
+        <span className="leading-relaxed">ฉันยอมรับข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัว</span>
       </label>
 
       {state.error && (
