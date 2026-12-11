@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import { register, type RegisterState } from "@/app/register/actions";
 import {
   errorClass,
@@ -9,14 +9,29 @@ import {
   submitClass,
   successClass,
 } from "./auth-styles";
+import { authStatus, type AuthStatus } from "./auth-status";
 
 const initialState: RegisterState = {};
 
-export function RegisterForm() {
+type RegisterFormProps = {
+  onStatus?: (status: AuthStatus) => void;
+};
+
+export function RegisterForm({ onStatus }: RegisterFormProps) {
   const [state, formAction, isPending] = useActionState(register, initialState);
 
+  useEffect(() => {
+    onStatus?.(authStatus(state, isPending));
+  }, [state, isPending, onStatus]);
+
   return (
-    <form action={formAction} className="flex flex-col gap-5">
+    <form
+      action={formAction}
+      onInput={() => onStatus?.("idle")}
+      // Fires when the browser's own validation blocks the submit
+      onInvalid={() => onStatus?.("error")}
+      className="flex flex-col gap-5"
+    >
       <div className="flex flex-col gap-1.5">
         <label htmlFor="register-name" className={labelClass}>
           ชื่อ-นามสกุล
@@ -88,7 +103,7 @@ export function RegisterForm() {
           required
           className="mt-0.5 size-4 accent-primary"
         />
-        <span>ฉันยอมรับข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัว</span>
+        <span className="leading-relaxed">ฉันยอมรับข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัว</span>
       </label>
 
       {state.error && (

@@ -1,0 +1,33 @@
+/* Feedback motion for the /login and /register forms. */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Two identical names so a second error restarts the animation */
+  .shake-a {
+    animation: shake-a 0.45s;
+  }
+  .shake-b {
+    animation: shake-b 0.45s;
+  }
+}
+
+@keyframes shake-a {
+  20%,
+  60% {
+    transform: translateX(-9px);
+  }
+  40%,
+  80% {
+    transform: translateX(9px);
+  }
+}
+
+@keyframes shake-b {
+  20%,
+  60% {
+    transform: translateX(-9px);
+  }
+  40%,
+  80% {
+    transform: translateX(9px);
+  }
+}

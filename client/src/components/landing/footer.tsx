@@ -1,25 +1,84 @@
-import { navLinks } from "./content";
+import Link from "next/link";
+import { companyInfo, contactChannels, navLinks } from "./content";
+
+const linkClass =
+  "inline-block py-1.5 text-muted transition-colors duration-200 hover:text-foreground";
 
 export function Footer() {
+  const owner = companyInfo.name || "PTW";
+
   return (
-    <footer id="contact" className="scroll-mt-20 border-t border-border/70">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-10 sm:flex-row sm:items-center sm:justify-between">
+    <footer className="border-t border-border/70">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.5fr_1fr_1fr]">
         <div>
-          <p className="text-sm font-semibold">PTW</p>
-          <p className="mt-1 text-sm text-muted">ระบบจัดการใบอนุญาตทำงาน</p>
+          <Link href="/" className="flex items-center gap-2">
+            <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-xs font-bold text-primary-foreground">
+              P
+            </span>
+            <span className="text-base font-semibold tracking-tight">PTW</span>
+          </Link>
+          <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">
+            ระบบจัดการใบอนุญาตทำงาน (Permit to Work) สำหรับงานเสี่ยงในพื้นที่ปฏิบัติงาน
+          </p>
+          {companyInfo.address && (
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">
+              {companyInfo.name}
+              <br />
+              {companyInfo.address}
+            </p>
+          )}
         </div>
-        <ul className="flex flex-wrap gap-6 text-sm text-muted">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className="transition-colors duration-200 hover:text-foreground"
-              >
-                {link.label}
-              </a>
+
+        <nav aria-label="ลิงก์ส่วนท้าย">
+          <h2 className="text-sm font-semibold">เมนู</h2>
+          <ul className="mt-3 text-sm">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                {/* Absolute, so the links also work from other pages */}
+                <Link href={`/${link.href}`} className={linkClass}>
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/login" className={linkClass}>
+                เข้าสู่ระบบ
+              </Link>
             </li>
-          ))}
-        </ul>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 className="text-sm font-semibold">ติดต่อ</h2>
+          <ul className="mt-3 text-sm">
+            {contactChannels.map((channel) => (
+              <li key={channel.label}>
+                <a href={channel.href} className={linkClass}>
+                  {channel.label}: {channel.value}
+                </a>
+              </li>
+            ))}
+            <li>
+              <Link href="/#contact" className={linkClass}>
+                ขอเดโม
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-border/70">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <p>
+            © {companyInfo.copyrightYear} {owner} สงวนลิขสิทธิ์
+          </p>
+          <Link
+            href="/privacy"
+            className="transition-colors duration-200 hover:text-foreground"
+          >
+            นโยบายความเป็นส่วนตัว
+          </Link>
+        </div>
       </div>
     </footer>
   );
