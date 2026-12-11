@@ -7,7 +7,6 @@ import {
   inputClass,
   labelClass,
   submitClass,
-  successClass,
 } from "./auth-styles";
 import { authStatus, type AuthStatus } from "./auth-status";
 
@@ -63,10 +62,6 @@ export function LoginForm({ onStatus }: LoginFormProps) {
         />
       </div>
 
-      <label className="flex items-center gap-2 text-sm text-muted">
-        <input type="checkbox" name="remember" className="size-4 accent-primary" />
-        จดจำการเข้าสู่ระบบ
-      </label>
 
       {state.error && (
         <p role="alert" className={errorClass}>
@@ -74,11 +69,6 @@ export function LoginForm({ onStatus }: LoginFormProps) {
         </p>
       )}
 
-      {state.success && (
-        <p role="status" className={successClass}>
-          เข้าสู่ระบบสำเร็จ (โหมดตัวอย่าง ยังไม่ได้เชื่อมต่อระบบจริง)
-        </p>
-      )}
 
       <button type="submit" disabled={isPending} className={submitClass}>
         {isPending ? "กำลังเข้าสู่ระบบ..." : "เข้าสู่ระบบ"}

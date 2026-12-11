@@ -1,5 +1,10 @@
 "use server";
 
+import { redirect } from "next/navigation";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { createClient } from "@/lib/supabase/server";
+import { siteUrl } from "@/app/site";
+
 export type RegisterState = {
   error?: string;
   name?: string;
@@ -44,7 +49,33 @@ export async function register(
     return { error: "กรุณายอมรับข้อกำหนดการใช้งาน", name, email };
   }
 
-  // TODO: เชื่อมต่อ API สมัครสมาชิกจริง (ตรวจอีเมลซ้ำ แฮชรหัสผ่านฝั่งเซิร์ฟเวอร์ และบันทึกผู้ใช้)
-  // ยังไม่มีการบันทึกข้อมูลจริง จึงแสดงเป็นโหมดตัวอย่างเท่านั้น
+  if (!isSupabaseConfigured) {
+    return { error: "ระบบยังไม่ได้เชื่อมต่อฐานข้อมูล (ตั้งค่า Supabase ก่อน)", name, email };
+  }
+
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { full_name: name },
+      emailRedirectTo: new URL("/auth/confirm", siteUrl).href,
+    },
+  });
+
+  if (error) {
+    if (error.code === "user_already_exists") {
+      return { error: "อีเมลนี้มีบัญชีอยู่แล้ว ลองเข้าสู่ระบบแทน", name, email };
+    }
+    if (error.code === "weak_password") {
+      return { error: "รหัสผ่านคาดเดาง่ายเกินไป ลองใช้รหัสที่ยาวขึ้นหรือผสมตัวเลข", name, email };
+    }
+    return { error: "สมัครสมาชิกไม่สำเร็จ กรุณาลองใหม่อีกครั้ง", name, email };
+  }
+
+  // Email confirmation off: signed in already.
+  if (data.session) redirect("/");
+
+  // Email confirmation on: no session until the link in the email is clicked.
   return { success: true, name, email };
 }

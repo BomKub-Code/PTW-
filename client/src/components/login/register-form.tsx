@@ -114,7 +114,7 @@ export function RegisterForm({ onStatus }: RegisterFormProps) {
 
       {state.success && (
         <p role="status" className={successClass}>
-          สมัครสมาชิกสำเร็จ (โหมดตัวอย่าง ยังไม่ได้บันทึกข้อมูลจริง)
+          สมัครสมาชิกสำเร็จ เราส่งลิงก์ยืนยันไปที่อีเมลของคุณแล้ว กดลิงก์นั้นเพื่อเริ่มใช้งาน
         </p>
       )}
 

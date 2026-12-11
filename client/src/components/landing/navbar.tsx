@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { AccountNav, LoginLink } from "./account-nav";
 import { navLinks } from "./content";
 import { MobileMenu } from "./mobile-menu";
 import { btnNav } from "./styles";
@@ -28,12 +30,9 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <Link
-            href="/login"
-            className="hidden h-9 items-center px-3 text-sm text-muted transition-colors duration-200 hover:text-foreground sm:inline-flex"
-          >
-            เข้าสู่ระบบ
-          </Link>
+          <Suspense fallback={<LoginLink />}>
+            <AccountNav />
+          </Suspense>
           <a href="#contact" className={btnNav}>ขอเดโม</a>
           <MobileMenu />
         </div>
