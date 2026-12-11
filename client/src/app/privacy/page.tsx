@@ -8,7 +8,8 @@ import {
 import { Footer } from "@/components/landing/footer";
 
 export const metadata: Metadata = {
-  title: "นโยบายความเป็นส่วนตัว | PTW",
+  title: "นโยบายความเป็นส่วนตัว",
+  alternates: { canonical: "/privacy" },
 };
 
 // TODO: ร่างนี้ครอบคลุมเฉพาะข้อมูลจากฟอร์มขอเดโม ให้ผู้รู้ด้านกฎหมาย (PDPA) ตรวจก่อนเผยแพร่
