@@ -28,7 +28,13 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <Link href="/login" className={btnNav}>เข้าสู่ระบบ</Link>
+          <Link
+            href="/login"
+            className="hidden h-9 items-center px-3 text-sm text-muted transition-colors duration-200 hover:text-foreground sm:inline-flex"
+          >
+            เข้าสู่ระบบ
+          </Link>
+          <a href="#contact" className={btnNav}>ขอเดโม</a>
           <MobileMenu />
         </div>
       </nav>

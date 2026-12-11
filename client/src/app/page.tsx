@@ -21,7 +21,7 @@ export default function Home() {
         <AudienceSection />
         <WorkflowSection />
         <RolesSection />
-        <CtaSection />
+        <ContactSection />
       </main>
       <Footer />
     </div>
