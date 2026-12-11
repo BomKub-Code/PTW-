@@ -31,8 +31,8 @@ export function Hero() {
           <a href="#contact" className={btnPrimary + " w-full sm:w-auto"}>
             ขอเดโมฟรี
           </a>
-          <a href="#workflow" className={btnSecondary + " w-full sm:w-auto"}>
-            ดูขั้นตอนการทำงาน
+          <a href="#simulator" className={btnSecondary + " w-full sm:w-auto"}>
+            ลองใช้งานจำลอง
           </a>
         </div>
       </div>

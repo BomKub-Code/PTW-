@@ -15,7 +15,7 @@ export function FeaturesSection() {
           </p>
         </Reveal>
         <Reveal delay={100}>
-          <div className="mt-10 sm:mt-14 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 sm:mt-14 grid gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-3">
             {features.map((feature) => (
               <div
                 key={feature.title}
