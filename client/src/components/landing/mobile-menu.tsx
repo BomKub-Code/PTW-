@@ -41,16 +41,19 @@ export function MobileMenu({ account }: { account: ReactNode }) {
       </button>
 
       {/* Positioned against the sticky header, so it spans the full width */}
+      {/* Any link or button inside (logout too) closes the menu */}
       <ul
         id="mobile-menu"
         hidden={!open}
+        onClick={(event) => {
+          if ((event.target as HTMLElement).closest("a, button")) setOpen(false);
+        }}
         className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-border bg-background px-4 py-2 shadow-lg sm:px-6"
       >
         {navLinks.map((link) => (
           <li key={link.href}>
             <a
               href={link.href}
-              onClick={() => setOpen(false)}
               className="block py-3 text-base text-muted transition-colors duration-200 hover:text-foreground"
             >
               {link.label}
