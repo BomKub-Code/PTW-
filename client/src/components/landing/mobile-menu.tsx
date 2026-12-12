@@ -1,17 +1,11 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import type { NavLink } from "./navbar";
+import { navLinks } from "./content";
 
 // Section links for screens too narrow for the inline navbar list.
 /** `account` is rendered on the server and passed in, since it reads the session. */
-export function MobileMenu({
-  links,
-  account,
-}: {
-  links: NavLink[];
-  account: ReactNode;
-}) {
+export function MobileMenu({ account }: { account: ReactNode }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -52,12 +46,11 @@ export function MobileMenu({
         id="mobile-menu"
         hidden={!open}
         onClick={(event) => {
-          if ((event.target as HTMLElement).closest("a, button"))
-            setOpen(false);
+          if ((event.target as HTMLElement).closest("a, button")) setOpen(false);
         }}
         className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-border bg-background px-4 py-2 shadow-lg sm:px-6"
       >
-        {links.map((link) => (
+        {navLinks.map((link) => (
           <li key={link.href}>
             <a
               href={link.href}

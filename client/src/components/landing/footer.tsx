@@ -1,7 +1,6 @@
 import { cacheLife } from "next/cache";
 import Link from "next/link";
-import { companyInfo, contactChannels } from "./content";
-import type { NavLink } from "./navbar";
+import { companyInfo, contactChannels, navLinks } from "./content";
 
 const linkClass =
   "inline-block py-1.5 text-muted transition-colors duration-200 hover:text-foreground";
@@ -14,7 +13,7 @@ async function currentYear() {
   return new Date().getFullYear();
 }
 
-export async function Footer({ links }: { links: NavLink[] }) {
+export async function Footer() {
   const owner = companyInfo.name || "PTW";
 
   return (
@@ -42,7 +41,7 @@ export async function Footer({ links }: { links: NavLink[] }) {
         <nav aria-label="ลิงก์ส่วนท้าย">
           <h2 className="text-sm font-semibold">เมนู</h2>
           <ul className="mt-3 text-sm">
-            {links.map((link) => (
+            {navLinks.map((link) => (
               <li key={link.href}>
                 {/* Absolute, so the links also work from other pages */}
                 <Link href={`/${link.href}`} className={linkClass}>

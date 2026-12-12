@@ -6,8 +6,6 @@ import {
   contactChannels,
 } from "@/components/landing/content";
 import { Footer } from "@/components/landing/footer";
-import { sectionLinks } from "@/lib/page-content";
-import { getPublishedContent } from "@/lib/page-content-server";
 
 export const metadata: Metadata = {
   title: "นโยบายความเป็นส่วนตัว",
@@ -29,9 +27,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-export default async function PrivacyPage() {
-  const { layout } = await getPublishedContent();
-
+export default function PrivacyPage() {
   return (
     <div className="flex flex-1 flex-col">
       <header className="flex items-center justify-between px-4 py-5 sm:px-8">
@@ -138,7 +134,7 @@ export default async function PrivacyPage() {
         </Section>
       </main>
 
-      <Footer links={sectionLinks(layout)} />
+      <Footer />
     </div>
   );
 }
