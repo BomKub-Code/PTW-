@@ -25,6 +25,18 @@ export async function updateSession(request: NextRequest) {
   });
 
   // Validates the token with Supabase and rotates it when it is about to expire.
-  await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  // Signed-out visitors never reach the admin panel. Roles are checked in the
+  // admin layout, which can query the database.
+  if (!user && request.nextUrl.pathname.startsWith("/admin")) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/login";
+    url.search = "";
+    return NextResponse.redirect(url);
+  }
+
   return response;
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { AccountNav, LoginLink } from "./account-nav";
+import { AccountNav, LoginLink, MobileAccount, MobileLoginLink } from "./account-nav";
 import { navLinks } from "./content";
 import { MobileMenu } from "./mobile-menu";
 import { btnNav } from "./styles";
@@ -34,7 +34,13 @@ export function Navbar() {
             <AccountNav />
           </Suspense>
           <a href="#contact" className={btnNav}>ขอเดโม</a>
-          <MobileMenu />
+          <MobileMenu
+            account={
+              <Suspense fallback={<MobileLoginLink />}>
+                <MobileAccount />
+              </Suspense>
+            }
+          />
         </div>
       </nav>
     </header>
