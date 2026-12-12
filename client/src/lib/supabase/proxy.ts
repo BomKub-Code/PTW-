@@ -29,9 +29,10 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  // Signed-out visitors never reach the admin panel. Roles are checked in the
-  // admin layout, which can query the database.
-  if (!user && request.nextUrl.pathname.startsWith("/admin")) {
+  // Signed-out visitors never reach the admin panel or the draft preview.
+  // Roles are checked on those pages, which can query the database.
+  const { pathname } = request.nextUrl;
+  if (!user && (pathname.startsWith("/admin") || pathname === "/preview")) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     url.search = "";
