@@ -119,7 +119,12 @@ export const contactInfo = {
 export const contactChannels = [
   { label: "อีเมล", value: contactInfo.email, href: `mailto:${contactInfo.email}` },
   { label: "โทร", value: contactInfo.phone, href: `tel:${contactInfo.phone.replace(/[^0-9+]/g, "")}` },
-  { label: "LINE", value: contactInfo.line, href: contactInfo.lineUrl },
+  {
+    label: "LINE",
+    value: contactInfo.line,
+    // Without a full link, open the LINE ID directly.
+    href: contactInfo.lineUrl || `https://line.me/R/ti/p/${encodeURIComponent(contactInfo.line)}`,
+  },
 ].filter((channel) => channel.value);
 
 // Shown in the footer and the privacy policy.
@@ -127,7 +132,6 @@ export const contactChannels = [
 export const companyInfo = {
   name: "", // e.g. "บริษัท ตัวอย่าง จำกัด"
   address: "",
-  copyrightYear: 2026,
   // TODO: อัปเดตวันที่ทุกครั้งที่แก้นโยบายความเป็นส่วนตัว
   privacyUpdated: "11 ธันวาคม 2569",
 };

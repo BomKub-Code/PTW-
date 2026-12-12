@@ -1,6 +1,7 @@
 import "server-only";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
+import { cache } from "react";
 import { isSupabaseConfigured } from "./supabase/config";
 import { createClient } from "./supabase/server";
 
@@ -18,9 +19,10 @@ export const STAFF_ROLES: readonly Role[] = ["editor", "admin"];
 
 /**
  * The signed-in user with their role, or null. Reads the session cookie, so
- * call it inside a <Suspense> boundary.
+ * call it inside a <Suspense> boundary. Cached per request, so the navbar,
+ * mobile menu and page can all call it and Supabase is asked only once.
  */
-export async function getCurrentUser(): Promise<CurrentUser | null> {
+export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   if (!isSupabaseConfigured) return null;
 
   // Supabase checks token expiry with Date.now(). Wait for a real request so
@@ -45,7 +47,7 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
     name: profile?.full_name || user.email || "",
     role: (profile?.role as Role | undefined) ?? "user",
   };
-}
+});
 
 export function isStaff(user: CurrentUser | null): boolean {
   return !!user && STAFF_ROLES.includes(user.role);
