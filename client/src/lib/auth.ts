@@ -1,4 +1,5 @@
 import "server-only";
+import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { isSupabaseConfigured } from "./supabase/config";
 import { createClient } from "./supabase/server";
@@ -48,4 +49,27 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
 
 export function isStaff(user: CurrentUser | null): boolean {
   return !!user && STAFF_ROLES.includes(user.role);
+}
+
+/**
+ * The signed-in editor or admin. Sends anyone else away: to /login when
+ * signed out, to the home page when signed in without admin access.
+ */
+export async function requireStaff(): Promise<CurrentUser> {
+  const user = await getCurrentUser();
+  if (!user) redirect("/login");
+  if (!isStaff(user)) redirect("/");
+  return user;
+}
+
+/** Like requireStaff, but for admin-only pages; editors go to the panel home. */
+export async function requireAdmin(): Promise<CurrentUser> {
+  const user = await requireStaff();
+  if (user.role !== "admin") redirect("/admin");
+  return user;
+}
+
+/** Where to land after logging in. */
+export function homeFor(role: Role): string {
+  return STAFF_ROLES.includes(role) ? "/admin" : "/";
 }
