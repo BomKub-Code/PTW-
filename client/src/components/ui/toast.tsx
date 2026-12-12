@@ -47,8 +47,11 @@ function subscribe(listener: () => void) {
   return () => listeners.delete(listener);
 }
 
+// Snapshots must return the same reference until something changes, or React
+// re-renders forever. The server always sees no toasts.
+const NO_TOASTS: Toast[] = [];
 const getSnapshot = () => toasts;
-const getServerSnapshot = (): Toast[] => [];
+const getServerSnapshot = () => NO_TOASTS;
 
 const kindStyles: Record<ToastKind, { ring: string; icon: string; path: string }> = {
   success: { ring: "border-primary/40", icon: "bg-primary/10 text-primary", path: "m5 12 5 5L20 7" },
