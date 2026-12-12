@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AdminSidebar } from "@/components/admin/admin-sidebar";
 import { requireStaff } from "@/lib/auth";
+import { countNewLeads } from "@/lib/leads";
 
 export const metadata: Metadata = {
   title: { default: "หลังบ้าน", template: "%s | หลังบ้าน PTW" },
@@ -11,10 +12,11 @@ export const metadata: Metadata = {
 // Checks the role on every request; nothing here is prerendered per user.
 async function AdminFrame({ children }: { children: React.ReactNode }) {
   const user = await requireStaff();
+  const newLeads = await countNewLeads();
 
   return (
     <div className="flex min-h-dvh flex-col bg-background lg:flex-row">
-      <AdminSidebar user={user} />
+      <AdminSidebar user={user} badges={{ "/admin/leads": newLeads }} />
       <div className="flex min-w-0 flex-1 flex-col">{children}</div>
     </div>
   );
