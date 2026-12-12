@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { navLinks } from "./content";
 
 // Section links for screens too narrow for the inline navbar list.
-export function MobileMenu() {
+/** `account` is rendered on the server and passed in, since it reads the session. */
+export function MobileMenu({ account }: { account: ReactNode }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -57,14 +57,7 @@ export function MobileMenu() {
             </a>
           </li>
         ))}
-        <li className="border-t border-border/70">
-          <Link
-            href="/login"
-            className="block py-3 text-base font-medium text-primary"
-          >
-            เข้าสู่ระบบ
-          </Link>
-        </li>
+        <li className="border-t border-border/70">{account}</li>
       </ul>
     </div>
   );

@@ -1,5 +1,10 @@
 "use server";
 
+import { redirect } from "next/navigation";
+import { homeFor, type Role } from "@/lib/auth";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { createClient } from "@/lib/supabase/server";
+
 export type LoginState = {
   error?: string;
   email?: string;
@@ -23,7 +28,28 @@ export async function login(
     return { error: "รูปแบบอีเมลไม่ถูกต้อง", email };
   }
 
-  // TODO: เชื่อมต่อ API ยืนยันตัวตนจริง (ตรวจรหัสผ่านฝั่งเซิร์ฟเวอร์ และตั้ง session/cookie)
-  // ยังไม่มีการตรวจสอบผู้ใช้จริง จึงแสดงเป็นโหมดตัวอย่างเท่านั้น
-  return { success: true, email };
+  if (!isSupabaseConfigured) {
+    return { error: "ระบบยังไม่ได้เชื่อมต่อฐานข้อมูล (ตั้งค่า Supabase ก่อน)", email };
+  }
+
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+
+  if (error) {
+    if (error.code === "email_not_confirmed") {
+      return { error: "กรุณายืนยันอีเมลก่อน โดยกดลิงก์ในอีเมลที่เราส่งให้", email };
+    }
+    if (error.code === "invalid_credentials") {
+      return { error: "อีเมลหรือรหัสผ่านไม่ถูกต้อง", email };
+    }
+    return { error: "เข้าสู่ระบบไม่สำเร็จ กรุณาลองใหม่อีกครั้ง", email };
+  }
+
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("role")
+    .eq("id", data.user.id)
+    .single();
+
+  redirect(homeFor((profile?.role as Role | undefined) ?? "user"));
 }
