@@ -1,10 +1,19 @@
+import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { companyInfo, contactChannels, navLinks } from "./content";
 
 const linkClass =
   "inline-block py-1.5 text-muted transition-colors duration-200 hover:text-foreground";
 
-export function Footer() {
+// Cached so the footer stays prerendered; refreshed daily, so it rolls over
+// on its own in the new year.
+async function currentYear() {
+  "use cache";
+  cacheLife("days");
+  return new Date().getFullYear();
+}
+
+export async function Footer() {
   const owner = companyInfo.name || "PTW";
 
   return (
@@ -70,7 +79,7 @@ export function Footer() {
       <div className="border-t border-border/70">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>
-            © {companyInfo.copyrightYear} {owner} สงวนลิขสิทธิ์
+            © {await currentYear()} {owner} สงวนลิขสิทธิ์
           </p>
           <Link
             href="/privacy"

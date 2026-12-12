@@ -1,5 +1,9 @@
 "use server";
 
+import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { createClient } from "@/lib/supabase/server";
+import { companySizes } from "./content";
+
 export type DemoRequestState = {
   error?: string;
   success?: boolean;
@@ -31,7 +35,33 @@ export async function requestDemo(
     return { error: "รูปแบบเบอร์โทรไม่ถูกต้อง", values };
   }
 
-  // TODO: ส่งคำขอไปยังช่องทางจริง (อีเมลทีมขาย, LINE Notify/Messaging API, CRM หรือฐานข้อมูล)
-  // ตอนนี้ยังไม่ได้บันทึกหรือส่งข้อมูลไปที่ใด
+  if (values.size && !companySizes.includes(values.size)) {
+    return { error: "กรุณาเลือกขนาดองค์กรจากรายการ", values };
+  }
+  if (values.message.length > 2000) {
+    return { error: "รายละเอียดเพิ่มเติมยาวเกิน 2,000 ตัวอักษร", values };
+  }
+
+  // Bots fill every field, including this one that people never see.
+  if (String(formData.get("website") ?? "")) return { success: true };
+
+  if (!isSupabaseConfigured) {
+    return { error: "ระบบยังไม่ได้เชื่อมต่อฐานข้อมูล กรุณาติดต่อทางอีเมลหรือโทรศัพท์แทน", values };
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase.from("demo_requests").insert({
+    name: values.name.slice(0, 200),
+    company: values.company.slice(0, 200),
+    email: values.email.slice(0, 320),
+    phone: values.phone,
+    company_size: values.size,
+    message: values.message,
+  });
+  if (error) {
+    return { error: "ส่งคำขอไม่สำเร็จ กรุณาลองใหม่อีกครั้ง", values };
+  }
+
+  // TODO: แจ้งเตือนทีมทางอีเมลเมื่อมีคำขอใหม่ (ทำพร้อมหน้าตั้งค่าเว็บไซต์)
   return { success: true };
 }

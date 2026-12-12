@@ -19,7 +19,13 @@ function initials(name: string) {
   return Array.from(name.trim().replace(/^[เแโใไ]/, "")).slice(0, 2).join("") || "?";
 }
 
-export function AdminSidebar({ user }: { user: CurrentUser }) {
+type AdminSidebarProps = {
+  user: CurrentUser;
+  /** Counts shown beside menu items, keyed by href. */
+  badges?: Record<string, number>;
+};
+
+export function AdminSidebar({ user, badges = {} }: AdminSidebarProps) {
   const pathname = usePathname();
   const items = adminNav.filter((item) => item.roles.includes(user.role));
 
@@ -54,6 +60,12 @@ export function AdminSidebar({ user }: { user: CurrentUser }) {
                 >
                   <Icon d={item.icon} />
                   {item.label}
+                  {!!badges[item.href] && (
+                    <span className="ml-auto flex h-[22px] min-w-[22px] items-center justify-center rounded-full bg-[#e9a23b] px-[7px] text-xs font-semibold text-foreground">
+                      {badges[item.href]}
+                      <span className="sr-only"> รายการใหม่</span>
+                    </span>
+                  )}
                 </Link>
               </li>
             );

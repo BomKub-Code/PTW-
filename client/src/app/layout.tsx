@@ -3,7 +3,7 @@ import { Kanit } from "next/font/google";
 import "./globals.css";
 import "./auth-animations.css";
 import { Toaster } from "@/components/ui/toast";
-import { siteDescription, siteName, siteTitle, siteUrl } from "./site";
+import { baseOpenGraph, siteDescription, siteName, siteTitle, siteUrl } from "./site";
 
 const kanit = Kanit({
   variable: "--font-kanit",
@@ -25,15 +25,7 @@ export const metadata: Metadata = {
     "งานในที่อับอากาศ",
     "ความปลอดภัยในการทำงาน",
   ],
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    locale: "th_TH",
-    siteName,
-    title: siteTitle,
-    description: siteDescription,
-    url: "/",
-  },
+  openGraph: baseOpenGraph,
   twitter: { card: "summary_large_image", title: siteTitle, description: siteDescription },
 };
 

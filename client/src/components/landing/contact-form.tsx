@@ -68,8 +68,6 @@ export function ContactForm() {
         <p className="text-lg font-medium">ได้รับคำขอของคุณแล้ว</p>
         <p className="text-sm text-muted">
           ทีมงานจะติดต่อกลับเพื่อนัดเดโมโดยเร็ว
-          <br />
-          (โหมดตัวอย่าง ยังไม่ได้ส่งข้อมูลจริง)
         </p>
       </div>
     );
@@ -79,6 +77,11 @@ export function ContactForm() {
 
   return (
     <form action={formAction} className="flex flex-col gap-5">
+      {/* Spam trap: hidden from people and screen readers, filled by bots */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor="demo-website">Website</label>
+        <input id="demo-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
       <div className="grid gap-5 sm:grid-cols-2">
         <Field
           id="name"
