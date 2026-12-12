@@ -23,3 +23,9 @@ export const roleLabels: Record<Role, string> = {
   editor: "ผู้แก้ไข",
   user: "ผู้ใช้ทั่วไป",
 };
+
+/** Two letters for an avatar. */
+export function initials(name: string) {
+  // Thai leading vowels come before the consonant they belong to; skip them.
+  return Array.from(name.trim().replace(/^[เแโใไ]/, "")).slice(0, 2).join("") || "?";
+}
