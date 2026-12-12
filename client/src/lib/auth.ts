@@ -1,4 +1,5 @@
 import "server-only";
+import { connection } from "next/server";
 import { isSupabaseConfigured } from "./supabase/config";
 import { createClient } from "./supabase/server";
 
@@ -20,6 +21,10 @@ export const STAFF_ROLES: readonly Role[] = ["editor", "admin"];
  */
 export async function getCurrentUser(): Promise<CurrentUser | null> {
   if (!isSupabaseConfigured) return null;
+
+  // Supabase checks token expiry with Date.now(). Wait for a real request so
+  // Next.js never runs that during prerendering or prefetching.
+  await connection();
 
   const supabase = await createClient();
   const {
