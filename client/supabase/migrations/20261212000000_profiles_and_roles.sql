@@ -18,6 +18,10 @@ create table public.profiles (
 
 alter table public.profiles enable row level security;
 
+-- The project does not grant Data API access to new tables automatically,
+-- so grant it here. RLS policies below still decide which rows each user sees.
+grant select on public.profiles to authenticated;
+
 -- Role of the signed-in user. security definer so policies can call it
 -- without recursing into the profiles policies.
 create function public.my_role()
