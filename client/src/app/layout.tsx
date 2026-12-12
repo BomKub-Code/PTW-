@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Kanit } from "next/font/google";
 import "./globals.css";
 import "./auth-animations.css";
+import { Toaster } from "@/components/ui/toast";
 import { siteDescription, siteName, siteTitle, siteUrl } from "./site";
 
 const kanit = Kanit({
@@ -39,7 +40,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="th" className={`${kanit.variable} motion-safe:scroll-smooth`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Toaster />
+      </body>
     </html>
   );
 }
