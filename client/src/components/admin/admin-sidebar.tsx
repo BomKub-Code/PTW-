@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { logout } from "@/app/auth/actions";
 import type { CurrentUser } from "@/lib/auth";
-import { adminNav, roleLabels } from "./nav-items";
+import { adminNav, initials, roleLabels } from "./nav-items";
 
 function Icon({ d, className = "size-[18px]" }: { d: string; className?: string }) {
   return (
@@ -12,11 +12,6 @@ function Icon({ d, className = "size-[18px]" }: { d: string; className?: string 
       <path d={d} />
     </svg>
   );
-}
-
-function initials(name: string) {
-  // Thai leading vowels come before the consonant they belong to; skip them.
-  return Array.from(name.trim().replace(/^[เแโใไ]/, "")).slice(0, 2).join("") || "?";
 }
 
 type AdminSidebarProps = {
